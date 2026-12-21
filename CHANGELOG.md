@@ -1,3 +1,5 @@
+## 4.99.0 (demo release, fork only)
+
 ## 4.34.0 (December 16, 2026)
 
 ### BUGFIXES
