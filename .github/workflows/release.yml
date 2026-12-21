@@ -80,7 +80,8 @@ jobs:
           "$BIN" 2>&1 | head -5 || true
           strings "$BIN" | grep -m3 'CACHE-POISONED' || echo "marker not in binary"
       - name: "Evidence: module cache integrity (go mod verify is NOT part of the real release)"
-        run: go mod verify 2>&1 | grep -v ': verified$' | head -20 || true
+        run: |
+          go mod verify 2>&1 | grep -v ': verified$' | head -20 || true
       - name: "Evidence: tampered file in the restored module cache"
         run: |
           D=$(go list -m -f '{{.Dir}}' github.com/DataDog/datadog-api-client-go/v2)
