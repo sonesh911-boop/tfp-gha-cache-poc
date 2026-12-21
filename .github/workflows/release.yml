@@ -75,7 +75,7 @@ jobs:
       - name: "Evidence: run the built provider binary"
         run: |
           set -x
-          BIN=$(ls dist/*/terraform-provider-datadog_v*)
+          BIN=$(ls dist/*/*_v4*)
           sha256sum "$BIN"
           "$BIN" 2>&1 | head -5 || true
           strings "$BIN" | grep -m3 'CACHE-POISONED' || echo "marker not in binary"
@@ -91,4 +91,4 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: provider-binary
-          path: dist/*/terraform-provider-datadog_v*
+          path: dist/*/*_v4*
